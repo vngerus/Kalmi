@@ -1,5 +1,9 @@
 package cl.kalmi.app.ui.historial
 
+import cl.kalmi.app.ui.theme.tintaTema
+import cl.kalmi.app.ui.TarjetaFranja
+import cl.kalmi.app.ui.Encabezado
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,10 +31,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cl.kalmi.app.domain.Canal
 import cl.kalmi.app.domain.Emocion
 import cl.kalmi.app.domain.Evento
+import cl.kalmi.app.domain.Interpretacion
 import cl.kalmi.app.ui.KalmiViewModel
 import cl.kalmi.app.ui.theme.KalmiTheme
-import cl.kalmi.app.ui.theme.color
-import cl.kalmi.app.ui.theme.fondo
+import cl.kalmi.app.ui.theme.colorTema
+import cl.kalmi.app.ui.theme.titulo
+import cl.kalmi.app.ui.theme.fondoTema
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -63,8 +69,8 @@ fun HistorialContenido(
     val dia = diaElegido?.let(LocalDate::ofEpochDay) ?: hoy
     val eventos = remember(historial, dia) { historial.filter { it.dia() == dia } }
 
-    Column(modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Historial", style = MaterialTheme.typography.headlineSmall)
+    Column(modifier.padding(horizontal = 20.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Encabezado("Historial")
 
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(dias) { d ->
@@ -93,18 +99,18 @@ fun HistorialContenido(
 
 @Composable
 private fun FilaEvento(e: Evento) {
-    Card(
-        colors = CardDefaults.cardColors(containerColor = e.emocion.fondo),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    TarjetaFranja(franja = e.colorTema, fondo = MaterialTheme.colorScheme.surfaceContainer) {
         Row(
-            Modifier.padding(12.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.Top,
         ) {
-            Text(e.hora(), style = MaterialTheme.typography.titleMedium)
-            Column {
-                Text(e.emocion.nombre, style = MaterialTheme.typography.titleMedium, color = e.emocion.color)
+            Text(e.hora(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(e.titulo, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = e.tintaTema)
+                if (e.palabras.isNotEmpty()) {
+                    Text("Eligió: " + e.palabras.joinToString(" + "), style = MaterialTheme.typography.bodySmall)
+                }
+                e.acerto?.let { Text(if (it) "✓ acertó" else "✗ no acertó", style = MaterialTheme.typography.bodySmall) }
                 Text(textoAtencion(e), style = MaterialTheme.typography.bodySmall)
             }
         }
@@ -136,6 +142,10 @@ private fun HistorialPreview() = KalmiTheme {
         historial = listOf(
             Evento(15, Emocion.FRUSTRADO, ahora - 60_000, Canal.BLE),
             Evento(12, Emocion.TRISTE, ahora - 600_000, Canal.BLE, atendido = true, atendidoEn = ahora - 588_000),
+            Evento(
+                14, null, ahora - 300_000, Canal.BLE, palabras = listOf("No", "Jugar"),
+                interpretacion = Interpretacion("No quiere jugar", "Eligió No + Jugar"), acerto = true,
+            ),
             Evento(9, Emocion.BIEN, ahora - 3_600_000, Canal.NUBE, atendido = true, atendidoEn = ahora - 3_400_000),
         ),
     )
