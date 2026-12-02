@@ -37,7 +37,7 @@ Diseño: `docs/superpowers/specs/2026-11-19-kalmi-uno-palabras-design.md` · Pla
 - [x] Sketches `firmware/kalmi-uno` y `firmware/kalmi-telefono` (compilados para Uno) + guía Tinkercad (artifact)
 - [ ] **Probar BLE real**: Uno + HM-10 + teléfono Android físico
 - [x] Probar los sketches en Tinkercad (EEPROM y serial entre dos placas): guion completo OK, incluidas tensión y pérdida de mensajes
-- [ ] Ícono de la app (hoy es el de Android por defecto)
+- [x] Ícono de la app: Kalmi en calma (adaptive + monocromo), `res/drawable/ic_launcher_*.xml`
 - [ ] Actualizar el informe con la sección "Mejoras v2" (necesita el `.docx`)
 
 ## Después (pasos 5+)
