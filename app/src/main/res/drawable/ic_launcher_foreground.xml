@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kalmi en calma: mismas proporciones que CaraKalmi(dormido = true) en ui/Componentes.kt.
+     Todo cabe en la zona segura de 66dp (radio 33 alrededor de 54,54). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- halo -->
+    <path android:fillColor="#DCD7EE"
+        android:pathData="M54,24a30,30 0 1,0 0.01,0z" />
+    <!-- cara (Calma) -->
+    <path android:fillColor="#9A8FC7"
+        android:pathData="M54,30a24,24 0 1,0 0.01,0z" />
+    <!-- brillo -->
+    <path android:fillColor="#40FFFFFF"
+        android:pathData="M45.6,33.6a7.2,7.2 0 1,0 0.01,0z" />
+    <!-- ojos cerrados + sonrisa -->
+    <path android:strokeColor="#2B2833" android:strokeWidth="2.7" android:strokeLineCap="round"
+        android:pathData="M43.2,51.6H49.8M58.2,51.6H64.8M61.89,60.85A8.4,6 0 0,1 46.11,60.85" />
+</vector>
